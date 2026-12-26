@@ -502,6 +502,12 @@
   dialog.shortcuts li{display:flex;justify-content:space-between;gap:18px;padding:9px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:.94rem}
   dialog.shortcuts kbd{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.82rem;background:var(--inset-strong);border:1px solid var(--line2);border-bottom-width:2px;border-radius:6px;padding:2px 8px;color:var(--ink);white-space:nowrap}
   .print-head{display:none}
+  details.more{margin:14px 0}
+  details.more>summary{cursor:pointer;font-weight:700;color:var(--ink);padding:12px 4px;min-height:44px;list-style:none}
+  details.more>summary::-webkit-details-marker{display:none}
+  details.more>summary::before{content:"▸ ";color:var(--yellow)}
+  details.more[open]>summary::before{content:"▾ "}
+  .menu-tools{display:flex;gap:8px;align-items:center;padding:12px 10px 4px}
   .menu-btn{display:none;appearance:none;align-items:center;gap:8px;flex:none;min-height:44px;padding:9px 14px;border-radius:9px;border:1px solid var(--line2);background:var(--inset-strong);color:var(--ink);cursor:pointer;font-family:inherit;font-weight:700;font-size:.9rem}
   .menu-btn:hover{background:var(--hover)}
   @media(max-width:1100px){
@@ -566,6 +572,7 @@
     <div class="nav-links" id="navLinks">
       <a href="#sobre" data-en="About">Sobre</a>
       <a href="#projetos" data-en="Cases">Cases</a>
+      <a href="#ferramenta" data-en="Tool">Ferramenta</a>
       <a href="#modelagem" data-en="Modeling">Modelagem</a>
       <a href="#material" data-en="Downloads">Material</a>
       <a href="#processo" data-en="How I work">Como eu trabalho</a>
@@ -608,8 +615,8 @@
   <div class="wrap hero-grid">
     <div>
       <p class="hello" data-en="Hi, I'm Eric.">Olá, eu sou o Eric.</p>
-      <h1 data-en-html="Data and BI analyst for <em>grocery retail.</em>">Analista de dados e BI para o <em>varejo alimentar.</em></h1>
-      <p class="hero-sub" data-en-html="<strong>5 years of experience</strong> as a data analyst, focused on <strong>BI for retail</strong>, with advanced <strong>Power BI, SQL and Python</strong> — and AI applied to business where it actually helps. I work mainly with the <strong>commercial area</strong> of a supermarket operation, with analyses supporting <strong>buyers, management and commercial leadership</strong>: indicators followed directly by about <strong>25 people</strong>, buyers and their assistants. I also <strong>teach Power BI</strong>, since May 2024.">São <strong>5 anos de experiência</strong> como analista de dados, com foco em <strong>BI para o varejo</strong>, <strong>Power BI avançado, SQL e Python</strong> — e IA aplicada a negócios onde ela realmente ajuda. Trabalho principalmente com a <strong>área comercial</strong> de uma operação de supermercado, com análises que apoiam <strong>compradores, gerência e liderança comercial</strong>: indicadores seguidos diretamente por cerca de <strong>25 pessoas</strong>, entre compradores e assistentes. Também sou <strong>professor de Power BI</strong> desde mai/2024.</p>
+      <h1 data-en-html="Data and BI analyst: from Power BI to <em>HTML-based BI with AI.</em>">Analista de dados e BI: do Power BI ao <em>BI em HTML com IA.</em></h1>
+      <p class="hero-sub" data-en-html="<strong>5 years of experience</strong> as a data analyst in <strong>grocery retail</strong>. <strong>I used to work centered on Power BI</strong> — advanced Power BI, DAX, Power Query, SQL and Python, supporting the <strong>commercial area</strong> of a supermarket operation, with indicators followed directly by about <strong>25 people</strong>. <strong>Today I build HTML-based BI with help from Claude</strong>, an AI agent I direct to build tools, automations and analyses with me. I also <strong>teach Power BI</strong>, since May 2024.">São <strong>5 anos de experiência</strong> como analista de dados no <strong>varejo alimentar</strong>. <strong>Antes eu trabalhava centrado no Power BI</strong> — Power BI avançado, DAX, Power Query, SQL e Python, apoiando a <strong>área comercial</strong> de uma operação de supermercado, com indicadores seguidos diretamente por cerca de <strong>25 pessoas</strong>. <strong>Hoje construo BI em HTML com ajuda da Claude</strong>, um agente de IA que eu direciono para construir ferramentas, automações e análises comigo. Também sou <strong>professor de Power BI</strong> desde mai/2024.</p>
       <p class="hero-sub" data-en-html="In a supermarket operation, I implemented four trackers I walk through below: <strong>sales and margin</strong>, <strong>zero-stock stockout × sales stockout</strong>, <strong>stock coverage</strong> and <strong>shrinkage</strong> (identified vs. unidentified loss). It's the summary I use on LinkedIn: <em>from raw data to decision</em>.">Numa operação de supermercado, implementei quatro acompanhamentos que conto aqui embaixo: <strong>vendas e margem</strong>, <strong>ruptura de estoque zero × ruptura de vendas</strong>, <strong>cobertura de estoque</strong> e <strong>quebras</strong> (perda identificada × não identificada). É o resumo que uso no LinkedIn: <em>do dado bruto à decisão</em>.</p>
       <div class="hero-ctas">
         <a class="btn btn-yellow" href="#projetos" data-en="See the cases">Ver cases</a>
@@ -757,7 +764,7 @@
             <div><dt data-en="Reading">Leitura</dt><dd data-en-html="Headline numbers on top, detail one click away. Whoever opens the panel usually has two minutes: <strong>first the answer, then its explanation</strong>.">Números principais no topo, detalhe a um clique. Quem abre o painel geralmente tem dois minutos: <strong>primeiro a resposta, depois a explicação dela</strong>.</dd></div>
             <div><dt data-en="Action">Ação</dt><dd data-en-html="Compare periods with the same ruler and decide with the number in front of you — not with the impression of the month.">Comparar períodos com a mesma régua e decidir com o número na frente — não com a impressão do mês.</dd></div>
           </dl>
-          <div class="code">
+          <details class="more"><summary data-en="See DAX measures (demo)">Ver medidas DAX (demonstrativas)</summary><div class="code">
             <div class="fn" data-en="DAX measures (demonstrative version)">Medidas em DAX (versão demonstrativa)</div>
             <pre><span class="kw">Margem %</span> =
 <span class="fn2">DIVIDE</span>( [Margem], [Receita] )
@@ -768,7 +775,7 @@
     <span class="fn2">CALCULATE</span>( [Receita],
         <span class="fn2">SAMEPERIODLASTYEAR</span>( Calendario[Data] ) )
 <span class="kw">RETURN</span> <span class="fn2">DIVIDE</span>( Atual - Anterior, Anterior )</pre>
-          </div>
+          </div></details>
         </div>
         <div class="viz" role="group" aria-label="Miniatura demonstrativa do painel de vendas e margem" data-en-aria="Demonstrative thumbnail of the sales and margin panel">
           <div class="vt"><b data-en="Panel: sales and margin">Painel: vendas e margem</b><span data-en="synthetic data">dados sintéticos</span></div>
@@ -802,7 +809,7 @@
         </div>
       </div>
 
-      <div class="explorer" id="simulador-margem">
+      <details class="more"><summary data-en="Try it (demo)">Experimente (demonstrativo)</summary><div class="explorer" id="simulador-margem">
         <h4 data-en="Try it: margin simulator (demonstrative)">Experimente: simulador de margem (demonstrativo)</h4>
         <p data-en-html="A fictional product with <strong>synthetic numbers</strong>: move the price, the cost, the discount and the monthly volume and watch what happens to the margin — and how much volume would have to grow to offset a promotion. No real product, company or operating parameter here; it's the generic arithmetic behind the reading above.">Um produto fictício com <strong>números sintéticos</strong>: mexa no preço, no custo, no desconto e no volume do mês e veja o que acontece com a margem — e quanto o volume precisaria crescer para compensar uma promoção. Nenhum produto, empresa ou parâmetro de operação real aqui; é a aritmética genérica por trás da leitura acima.</p>
         <div class="sim-controls">
@@ -849,7 +856,7 @@
         </div>
         <p class="exp-action" id="simAction" aria-live="polite"></p>
         <p class="viz-note" data-en="Margin here is price minus unit cost, divided by the discounted price — the same shape as the DIVIDE measure above. The break-even volume keeps the same total margin as selling with no discount.">A margem aqui é preço menos custo unitário, dividida pelo preço com desconto — o mesmo desenho da medida com DIVIDE acima. O volume para compensar mantém a mesma margem total de vender sem desconto.</p>
-      </div>
+      </div></details>
     </article>
 
     <article class="case" id="case-ruptura" data-area="estoque">
@@ -909,7 +916,7 @@
             <div><dt data-en="Reading">Leitura</dt><dd data-en-html="Both indicators side by side, by store and category, with the actionable item list right below — sorted by <strong>curve, average sales and margin</strong>, so the list becomes the day's task, not a huge spreadsheet nobody touches.">Os dois indicadores lado a lado, por loja e categoria, com a lista acionável logo abaixo — ordenada por <strong>curva, venda média e margem</strong>, para a lista virar tarefa do dia, e não uma planilha enorme que ninguém ataca.</dd></div>
             <div><dt data-en="Action">Ação</dt><dd data-en-html="What zeroed out calls for <strong>supply</strong>; what has stock and doesn't sell calls for a <strong>check inside the store</strong>. Buying more of an item stuck in the back room only piles up idle stock.">O que zerou pede <strong>abastecimento</strong>; o que tem saldo e não vende pede <strong>conferência dentro da loja</strong>. Comprar mais de um item preso no depósito só aumenta o estoque parado.</dd></div>
           </dl>
-          <div class="code">
+          <details class="more"><summary data-en="See DAX measures (demo)">Ver medidas DAX (demonstrativas)</summary><div class="code">
             <div class="fn" data-en="DAX measures (demonstrative version)">Medidas em DAX (versão demonstrativa)</div>
             <pre><span class="cm">-- Ruptura de estoque zero: saldo = 0</span>
 <span class="kw">% Itens Estoque Zero</span> =
@@ -929,7 +936,7 @@
     <span class="fn2">FILTER</span>( ProdutoLoja,
         [Estoque Atual] &gt; 0
         &amp;&amp; [Flag Ruptura de Vendas] = 1 ) )</pre>
-          </div>
+          </div></details>
         </div>
         <div class="viz" role="group" aria-label="Miniatura demonstrativa do painel de ruptura" data-en-aria="Demonstrative thumbnail of the stockout panel">
           <div class="vt"><b data-en="Panel: stockout">Painel: ruptura</b><span data-en="synthetic data">dados sintéticos</span></div>
@@ -975,7 +982,7 @@
         </div>
       </div>
 
-      <div class="explorer" id="explorador-ruptura">
+      <details class="more"><summary data-en="Try it (demo)">Experimente (demonstrativo)</summary><div class="explorer" id="explorador-ruptura">
         <h4 data-en="Try it: stockout explorer (demonstrative)">Experimente: explorador de ruptura (demonstrativo)</h4>
         <p data-en-html="This is the featured case, so here's a small working version of the reading. Filter by <strong>store, category, curve and situation</strong> and watch the indicators and the actionable list recalculate — the same movement as slicing the real panel. Items and balances are <strong>synthetic</strong>, stores and categories are generic, and the days-without-sale criterion appears only qualitatively (<em>above the curve criterion</em>), never as an exact limit.">Este é o case em destaque, então aqui vai uma versão pequena e funcional da leitura. Filtre por <strong>loja, categoria, curva e situação</strong> e veja os indicadores e a lista acionável recalcularem — o mesmo movimento de recortar o painel real. Itens e saldos são <strong>sintéticos</strong>, lojas e categorias são genéricas, e o critério de dias sem venda aparece só de forma qualitativa (<em>acima do critério da curva</em>), nunca como limite exato.</p>
         <div class="exp-filters">
@@ -1039,7 +1046,7 @@
         </div>
         <p class="exp-action" id="expAction" aria-live="polite"></p>
         <p class="viz-note" data-en="In the real tracker, the data behind this reading was updated every day, and the days-without-sale limit followed each item's curve in that store. Here the criterion stays qualitative on purpose.">No acompanhamento real, os dados que alimentavam essa leitura eram atualizados todos os dias, e o limite de dias sem venda acompanhava a curva de cada item naquela loja. Aqui o critério fica qualitativo de propósito.</p>
-      </div>
+      </div></details>
     </article>
 
     <article class="case" id="case-cobertura" data-area="cobertura">
@@ -1059,7 +1066,7 @@
             <div><dt data-en="Reading">Leitura</dt><dd data-en-html="Days alone say little. They only mean something against the <strong>supplier lead time</strong>, the <strong>order interval</strong> and the <strong>safety stock</strong>. The actionable list is sorted by <strong>slack over lead time</strong>: who's about to run out comes first; overstock gets its own list.">Dias sozinhos dizem pouco. Eles só ganham sentido contra o <strong>lead time do fornecedor</strong>, o <strong>intervalo entre pedidos</strong> e o <strong>estoque de segurança</strong>. A lista acionável é ordenada pela <strong>folga sobre o lead time</strong>: quem está prestes a faltar aparece primeiro; o excesso tem lista própria.</dd></div>
             <div><dt data-en="Action">Ação</dt><dd data-en-html="Bring forward the order for items whose coverage doesn't cross the lead time, revisit reorder points for chronic zero-outs, and <strong>hold purchases</strong> where coverage already exceeds turnover.">Antecipar o pedido do item cuja cobertura não atravessa o lead time, rever o ponto de reposição de quem vive zerando e <strong>segurar a compra</strong> de quem já está coberto além do giro.</dd></div>
           </dl>
-          <div class="code">
+          <details class="more"><summary data-en="See DAX measures (demo)">Ver medidas DAX (demonstrativas)</summary><div class="code">
             <div class="fn" data-en="DAX measures (demonstrative version)">Medidas em DAX (versão demonstrativa)</div>
             <pre><span class="cm">-- Cobertura, e só ela: janela móvel recente.
 -- A duração vem de parâmetro; o valor real
@@ -1084,7 +1091,7 @@
 <span class="kw">Folga sobre o Lead Time (dias)</span> =
     [Cobertura (dias)]
         - [Lead Time Fornecedor (dias)]</pre>
-          </div>
+          </div></details>
         </div>
         <div class="viz" role="group" aria-label="Miniatura demonstrativa do painel de cobertura de estoque" data-en-aria="Demonstrative thumbnail of the stock coverage panel">
           <div class="vt"><b data-en="Panel: stock coverage">Painel: cobertura de estoque</b><span data-en="synthetic data">dados sintéticos</span></div>
@@ -1152,7 +1159,7 @@
             <div><dt data-en="Action">Ação</dt><dd data-en-html="High identified loss asks for <strong>process review</strong> (purchasing, expiry, storage, handling); unidentified loss asks for the <strong>stock adjustment</strong> and a re-read of the other panels.">Identificada alta pede <strong>revisão de processo</strong> (compra, validade, armazenamento, manuseio); a não identificada pede o <strong>ajuste de saldo</strong> e a releitura dos outros painéis.</dd></div>
             <div><dt data-en="Who used it">Quem usava</dt><dd data-en-html="Like the other trackers, part of my work with the <strong>commercial area</strong> — indicators followed by buyers and assistants, supporting management and commercial leadership, with <strong>training and support</strong> for dashboard users.">Como os demais acompanhamentos, parte do meu trabalho com a <strong>área comercial</strong> — indicadores seguidos por compradores e assistentes, com apoio à gerência e à liderança comercial, e <strong>treinamento e suporte</strong> aos usuários dos dashboards.</dd></div>
           </dl>
-          <div class="code">
+          <details class="more"><summary data-en="See DAX measures (demo)">Ver medidas DAX (demonstrativas)</summary><div class="code">
             <div class="fn" data-en="DAX measures (demonstrative version)">Medidas em DAX (versão demonstrativa)</div>
             <pre><span class="cm">-- Quebra lançada, com causa conhecida</span>
 <span class="cm">-- Regra real: numerador a custo; denominador = venda bruta</span>
@@ -1169,7 +1176,7 @@
 <span class="fn2">DIVIDE</span>( [Diferença Inventário (custo)],
     [Quebra Identificada (custo)]
         + [Diferença Inventário (custo)] )</pre>
-          </div>
+          </div></details>
         </div>
         <div class="viz" role="group" aria-label="Miniatura demonstrativa do painel de quebras" data-en-aria="Demonstrative thumbnail of the shrinkage panel">
           <div class="vt"><b data-en="Panel: shrinkage">Painel: quebras</b><span data-en="synthetic data">dados sintéticos</span></div>
@@ -1222,6 +1229,20 @@
         </div>
       </div>
     </article>
+  </div>
+</section>
+
+<section id="ferramenta" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="where" data-en="Tool I built">Ferramenta que construí</p>
+      <h2 data-en="PBIX Analyzer: is this report well built?">Analisador de PBIX: este relatório está bem construído?</h2>
+      <p data-en-html="A free tool that runs <strong>entirely in the browser</strong> — the file never leaves the computer. It reads the report layout, the Power Query M code and the data model (including compressed DataModel and VertiPaq statistics, aggregates only) and returns a <strong>0–100 score with the reasoning behind it</strong>: every finding explains the problem and how to fix it, across design, performance, Power Query, accessibility and governance. It is the subject of my Applied Project (2026) and it is open source.">Ferramenta gratuita que roda <strong>inteira no navegador</strong> — o arquivo não sai do computador. Ela lê o layout do relatório, o código M do Power Query e o modelo de dados (inclusive DataModel comprimido e estatísticas VertiPaq, só agregados) e devolve uma <strong>nota de 0 a 100 argumentada</strong>: cada achado explica o problema e como corrigir, em design, desempenho, Power Query, acessibilidade e governança. É o tema do meu Projeto Aplicado (2026) e é código aberto.</p>
+    </div>
+    <div class="hero-ctas">
+      <a class="btn btn-yellow" href="https://ericvrocha.github.io/Analisador-PBIX" target="_blank" rel="noopener noreferrer" data-en="Open the analyzer">Abrir o analisador</a>
+      <a class="btn btn-ghost" href="https://github.com/ericvrocha/Analisador-PBIX" target="_blank" rel="noopener noreferrer" data-en="See the code on GitHub">Ver o código no GitHub</a>
+    </div>
   </div>
 </section>
 
@@ -2306,6 +2327,15 @@
   links.addEventListener('click',function(e){ if(e.target.closest('a')) setOpen(false); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&links.classList.contains('open')){ setOpen(false); btn.focus(); } });
   document.addEventListener('click',function(e){ if(links.classList.contains('open')&&!e.target.closest('nav')) setOpen(false); });
+  var navIn=document.querySelector('.nav-in'), tools=document.createElement('div');
+  tools.className='menu-tools';
+  var movable=[document.querySelector('.font-ctl'),document.getElementById('themeBtn'),document.getElementById('shareBtn')].filter(Boolean);
+  var home=movable.map(function(el){return {el:el,parent:el.parentNode,next:el.nextSibling};});
+  function placeTools(){
+    if(window.innerWidth<=1100){ movable.forEach(function(el){tools.appendChild(el);}); links.appendChild(tools); }
+    else { home.forEach(function(h){ h.parent.insertBefore(h.el,h.next); }); if(tools.parentNode) tools.remove(); }
+  }
+  placeTools(); window.addEventListener('resize',placeTools);
 })();
 </script>
 </body>
