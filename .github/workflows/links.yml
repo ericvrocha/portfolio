@@ -1,0 +1,27 @@
+# Para publicar em ericvrocha/portfolio como .github/workflows/links.yml
+name: Checar links
+
+on:
+  schedule:
+    - cron: "0 12 * * 1" # toda segunda, 12:00 UTC (09:00 em São Paulo)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checar links internos e externos
+        uses: lycheeverse/lychee-action@v2
+        with:
+          fail: true
+          args: >-
+            --verbose --no-progress
+            --exclude-path demo
+            --accept 200,403,999
+            './**/*.html' './**/*.md'
+            'https://ericvrocha.github.io/portfolio/'
+            'https://ericvrocha.github.io/portfolio/?lang=en'
