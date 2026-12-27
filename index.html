@@ -2337,7 +2337,7 @@
   document.addEventListener('click',function(e){ if(links.classList.contains('open')&&!e.target.closest('nav')) setOpen(false); });
   var navIn=document.querySelector('.nav-in'), tools=document.createElement('div');
   tools.className='menu-tools';
-  var movable=[document.querySelector('.font-ctl'),document.getElementById('themeBtn'),document.getElementById('shareBtn')].filter(Boolean);
+  var movable=[document.querySelector('.font-ctl'),document.getElementById('shareBtn')].filter(Boolean);
   var home=movable.map(function(el){return {el:el,parent:el.parentNode,next:el.nextSibling};});
   function placeTools(){
     if(window.innerWidth<=1100){ movable.forEach(function(el){tools.appendChild(el);}); links.appendChild(tools); }
