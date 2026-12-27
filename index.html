@@ -526,15 +526,16 @@
   html[data-font="xlarge"] .nav-links.open a{padding:13px 10px;font-size:1rem;border-bottom:1px solid var(--line);border-radius:0}
   html[data-font="xlarge"] .lang{margin-left:auto}
   @media(max-width:640px){
-    .nav-in{flex-wrap:nowrap;height:auto;padding-top:8px;padding-bottom:8px;gap:8px}
-    .brand{margin-right:auto;min-width:0}
+    .nav-in{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:8px;row-gap:8px;column-gap:8px}
+    .brand{order:1;margin-right:auto;min-width:0}
     .brand small{display:none}
-    .lang{order:2;margin-left:0;flex:none}
-    #themeBtn{order:3;flex:none}
-    .menu-btn{order:4;flex:none}
-    .btn-nav{display:none}
-    .nav-links.open .btn-nav{display:inline-flex;margin:12px 10px 4px}
-    section[id],article[id]{scroll-margin-top:84px}
+    .btn-nav{order:2;flex:none}
+    .lang{order:3;margin-left:0;flex:none}
+    #themeBtn{order:4;flex:none}
+    .font-ctl{order:5;flex:none}
+    #shareBtn{order:6;flex:none}
+    .menu-btn{order:7;flex:none;margin-left:auto}
+    section[id],article[id]{scroll-margin-top:128px}
   }
   @media print{
     :root,:root[data-theme="light"],:root[data-theme="dark"]{color-scheme:light;--bg:#fff;--bg2:#fff;--panel:#fff;--panel2:#fff;--line:#d5dbe3;--line2:#b9c2cd;--ink:#141a22;--muted:#37424f;--faint:#5a6675;--on-ink:#fff;--yellow:#8a6d00;--yellow-bg:#fff;--yellow-bg-hover:#fff;--yellow-ink:#8a6d00;--teal:#0d7a66;--blue:#2f5f94;--coral:#b34a32;--violet:#5f4a9e;--nav-bg:#fff;--hover:#f4f6f8;--chip:#f4f6f8;--inset:#f4f6f8;--inset-strong:#eef2f6;--track:#d5dbe3;--code-bg:#f4f6f8;--code-ink:#26313f;--shadow:none}
@@ -2338,7 +2339,7 @@
   document.addEventListener('click',function(e){ if(links.classList.contains('open')&&!e.target.closest('nav')) setOpen(false); });
   var navIn=document.querySelector('.nav-in'), tools=document.createElement('div');
   tools.className='menu-tools';
-  var movable=[document.querySelector('.font-ctl'),document.getElementById('shareBtn'),document.querySelector('.btn-nav')].filter(Boolean);
+  var movable=[].filter(Boolean);
   var home=movable.map(function(el){return {el:el,parent:el.parentNode,next:el.nextSibling};});
   function placeTools(){
     if(window.innerWidth<=1100){ movable.forEach(function(el){tools.appendChild(el);}); links.appendChild(tools); }
