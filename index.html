@@ -529,12 +529,14 @@
     .nav-in{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:8px;row-gap:8px;column-gap:8px}
     .brand{order:1;margin-right:auto;min-width:0}
     .brand small{display:none}
-    .btn-nav{order:2;flex:none}
-    .lang{order:3;margin-left:0;flex:none}
-    #themeBtn{order:4;flex:none}
-    .font-ctl{order:5;flex:none}
-    #shareBtn{order:6;flex:none}
-    .menu-btn{order:7;flex:none;margin-left:auto}
+    .btn-nav{order:2;flex:none;margin-left:auto;min-height:48px}
+    .lang{order:3;margin-left:0;flex:1 1 0;min-height:48px}
+    .lang button{flex:1}
+    #themeBtn{order:4;flex:1 1 0;min-height:48px}
+    .font-ctl{order:5;flex:1 1 0;min-height:48px}
+    .font-ctl button{flex:1}
+    #shareBtn{order:6;flex:1 1 0;min-height:48px}
+    .menu-btn{order:7;flex:1 1 0;min-height:48px;justify-content:center}
     section[id],article[id]{scroll-margin-top:128px}
   }
   @media print{
