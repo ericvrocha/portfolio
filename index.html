@@ -199,7 +199,7 @@
   @media(max-width:700px){.case{padding:23px 18px}}
   .case[hidden]{display:none}
   .case-top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;margin-bottom:10px}
-  .case-num{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:.82rem;color:var(--yellow)}
+  .case-num{white-space:nowrap;font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:.82rem;color:var(--yellow)}
   .case h3{font-size:clamp(1.3rem,2.8vw,1.66rem);font-weight:750;flex:1;min-width:200px}
   .case .area{font-size:.86rem;color:var(--faint)}
   .real-tag{font-size:.76rem;font-weight:600;color:var(--yellow-ink);background:var(--yellow-bg);padding:3px 10px;border-radius:999px;white-space:nowrap}
@@ -377,17 +377,6 @@
 
   section[id],article[id]{scroll-margin-top:78px}
 
-  /* Índice dos cases */
-  .case-index{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:26px}
-  @media(max-width:920px){.case-index{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media(max-width:520px){.case-index{grid-template-columns:minmax(0,1fr)}}
-  .case-index a{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 17px;min-height:44px}
-  .case-index a:hover{border-color:var(--line2);background:var(--panel2)}
-  .case-index .n{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:.78rem;color:var(--yellow)}
-  .case-index b{display:block;font-size:.98rem;line-height:1.35;margin:5px 0 4px}
-  .case-index span{color:var(--muted);font-size:.87rem;line-height:1.5;display:block}
-  .case-index .go{color:var(--yellow);font-size:.85rem;font-weight:600;margin-top:9px}
-
   /* Explorador interativo do case principal */
   .explorer{border:1px solid var(--line2);border-radius:14px;padding:22px;margin-top:28px;background:var(--inset)}
   @media(max-width:700px){.explorer{padding:17px}}
@@ -549,7 +538,7 @@
     .print-head{display:block;border-bottom:2px solid #141a22;padding-bottom:12px;margin-bottom:18px}
     .print-head b{font-size:16pt;display:block}
     .print-head span{color:#37424f;font-size:10pt;display:block;margin-top:2px}
-    nav,.skip-link,.filters,.hero-ctas,.case-index,.exp-filters,.sim-controls,.sim-presets,.download-card .btn,.contact .row,.seg,.copy-section,.back-top,.toast,.foot-actions,dialog.shortcuts{display:none!important}
+    nav,.skip-link,.filters,.hero-ctas,.exp-filters,.sim-controls,.sim-presets,.download-card .btn,.contact .row,.seg,.copy-section,.back-top,.toast,.foot-actions,dialog.shortcuts{display:none!important}
     .hero{padding:8px 0 20px}.hero-grid{grid-template-columns:minmax(0,1fr);gap:18px}.dash{box-shadow:none;break-inside:avoid-page}
     section{padding:24px 0}.case{padding:18px;break-inside:avoid-page}.case[hidden]{display:block}
     .viz,.code,.curve-box,.explorer,.audience,.ba,.star,.download-card{background:#f4f6f8;break-inside:avoid-page}
@@ -740,13 +729,6 @@
       <p class="viz-note" data-en="Illustration of the reading flow with made-up content — not a measured result from any operation, and no quantified gain is being claimed here.">Ilustração do fluxo de leitura com conteúdo fictício — não é resultado medido de nenhuma operação, e nenhum ganho quantificado está sendo afirmado aqui.</p>
     </div>
 
-    <div class="case-index" role="group" aria-label="Índice dos cases" data-en-aria="Case index">
-      <a href="#case-vendas"><span class="n">01</span><b data-en="Sales and margin">Vendas e margem</b><span data-en="Revenue went up — did margin follow?">A receita subiu — e a margem, acompanhou?</span><span class="go" data-en="Open case →">Abrir case →</span></a>
-      <a href="#case-ruptura"><span class="n">02 · <span data-en="featured">destaque</span></span><b data-en="Zero-stock × sales stockout">Ruptura de estoque zero × ruptura de vendas</b><span data-en="Supply problem or in-store problem? With an interactive explorer.">Problema de abastecimento ou de dentro da loja? Com explorador interativo.</span><span class="go" data-en="Open case →">Abrir case →</span></a>
-      <a href="#case-cobertura"><span class="n">03</span><b data-en="Stock coverage">Cobertura de estoque</b><span data-en="How many days today's stock lasts — and where there's excess.">Quantos dias o saldo de hoje aguenta — e onde sobra estoque.</span><span class="go" data-en="Open case →">Abrir case →</span></a>
-      <a href="#case-quebras"><span class="n">04</span><b data-en="Shrinkage">Quebras</b><span data-en="Identified loss × unidentified loss, from the inventory result.">Perda identificada × perda não identificada, do resultado do inventário.</span><span class="go" data-en="Open case →">Abrir case →</span></a>
-    </div>
-
     <div class="filters" role="group" aria-label="Filtrar cases por tema" data-en-aria="Filter cases by theme">
       <button type="button" data-filter="todos" aria-pressed="true" data-en="All">Todos</button>
       <button type="button" data-filter="vendas" aria-pressed="false" data-en="Sales and margin">Vendas e margem</button>
@@ -872,7 +854,7 @@
 
     <article class="case" id="case-ruptura" data-area="estoque">
       <div class="case-top">
-        <span class="case-num">02</span>
+        <span class="case-num">02 · <span data-en="featured">destaque</span></span>
         <h3 data-en="Zero-stock stockout × sales stockout">Ruptura de estoque zero × ruptura de vendas</h3>
         <span class="real-tag" data-en="real implementation">implementação real</span>
         <span class="area" data-en="availability · grocery retail">disponibilidade · varejo alimentar</span>
@@ -2084,19 +2066,6 @@
       updateFilterSummary();
     });
   });
-
-  /* Índice dos cases: garante que o case clicado esteja visível */
-  document.querySelectorAll(".case-index a").forEach(function(a){
-    a.addEventListener("click", function(){
-      filterBtns.forEach(function(x){
-        x.setAttribute("aria-pressed", x.getAttribute("data-filter") === "todos" ? "true" : "false");
-      });
-      cases.forEach(function(c){ c.hidden = false; });
-      currentFilter = "todos";
-      updateFilterSummary();
-    });
-  });
-
 
   /* ===== Utilidades: posição, toast, compartilhar/copiar, fonte, topo, atalhos ===== */
   var CANONICAL = "https://ericvrocha.github.io/portfolio/";
