@@ -1,7 +1,7 @@
 /* Portfólio offline (PWA simples) — cache das páginas principais.
    Estratégia: rede primeiro para HTML e PDF (currículo/resumo sempre atuais quando há internet),
    cache como reserva offline; estáticos em cache primeiro. */
-const CACHE = "portfolio-6d686f839b96";
+const CACHE = "portfolio-b064633aa821";
 const CORE = [
   "./",
   "./index.html",
@@ -36,8 +36,10 @@ self.addEventListener("fetch", (event) => {
   if (isFresh) {
     event.respondWith(
       fetch(req).then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE).then((cache) => cache.put(req, copy));
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then((cache) => cache.put(req, copy));
+        }
         return res;
       }).catch(() =>
         caches.match(req, { ignoreSearch: true })
