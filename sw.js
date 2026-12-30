@@ -1,7 +1,7 @@
 /* Portfólio offline (PWA simples) — cache das páginas principais.
    Estratégia: rede primeiro para HTML e PDF (currículo/resumo sempre atuais quando há internet),
    cache como reserva offline; estáticos em cache primeiro. */
-const CACHE = "portfolio-v3-20261227";
+const CACHE = "portfolio-b064633aa821";
 const CORE = [
   "./",
   "./index.html",
@@ -10,9 +10,7 @@ const CORE = [
   "./favicon.svg",
   "./manifest.webmanifest",
   "./assets/curriculo-eric-rocha.pdf?v=20261224",
-  "./assets/curriculo-eric-rocha-en.pdf?v=20261224",
-  "./assets/resumo-eric-rocha.pdf?v=20261224",
-  "./assets/resumo-eric-rocha-en.pdf?v=20261224"
+  "./assets/curriculo-eric-rocha-en.pdf?v=20261224"
 ];
 self.addEventListener("install", (event) => {
   event.waitUntil(

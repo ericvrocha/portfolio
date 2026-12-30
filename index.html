@@ -2016,6 +2016,8 @@ section{padding:var(--sp-8) var(--sp-3)}
   var htmlEls = document.querySelectorAll("[data-en-html]");
   var ariaEls = document.querySelectorAll("[data-en-aria]");
   ariaEls.forEach(function(n){ n.setAttribute("data-pt-aria", n.getAttribute("aria-label")); });
+  var altEls = document.querySelectorAll("[data-en-alt]");
+  altEls.forEach(function(n){ n.setAttribute("data-pt-alt", n.getAttribute("alt")); });
   textEls.forEach(function(n){ n.setAttribute("data-pt", n.textContent); });
   htmlEls.forEach(function(n){ n.setAttribute("data-pt-html", n.innerHTML); });
   var TITLES = {
@@ -2036,6 +2038,9 @@ section{padding:var(--sp-8) var(--sp-3)}
     });
     ariaEls.forEach(function(n){
       n.setAttribute("aria-label", next === "en" ? n.getAttribute("data-en-aria") : n.getAttribute("data-pt-aria"));
+    });
+    altEls.forEach(function(n){
+      n.setAttribute("alt", next === "en" ? n.getAttribute("data-en-alt") : n.getAttribute("data-pt-alt"));
     });
     langBtns.forEach(function(b){
       b.setAttribute("aria-pressed", b.getAttribute("data-lang") === next ? "true" : "false");
