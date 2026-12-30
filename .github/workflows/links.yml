@@ -18,8 +18,15 @@ jobs:
         uses: lycheeverse/lychee-action@v2
         with:
           fail: true
+          # --base-url: o site vive no subcaminho /portfolio/; sem isso, links
+          # relativos/absolutos dos arquivos locais (ex.: /portfolio/glossario.html
+          # do 404.html, assets/*.pdf) não resolvem para a URL pública e o lychee
+          # os reporta quebrados. --exclude-loopback: nenhum link localhost é
+          # conteúdo do site; é só resolução local/falso positivo.
           args: >-
             --verbose --no-progress
+            --base-url https://ericvrocha.github.io/portfolio/
+            --exclude-loopback
             --exclude-path demo
             --accept 200,403,999
             './**/*.html' './**/*.md'
