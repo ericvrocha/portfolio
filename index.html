@@ -1786,8 +1786,8 @@ section{padding:var(--sp-8) var(--sp-3)}
       pt:"<strong>Leitura do recorte:</strong> os dois problemas aparecem juntos, mas pedem donos diferentes — <strong>" + zero + " item(ns) zerado(s)</strong> chamam abastecimento; <strong>" + vendas + " com saldo sem venda</strong> (acima do critério da curva) pedem conferência dentro da loja antes de qualquer compra nova.",
       en:"<strong>Reading this cut:</strong> both problems show up together but need different owners — <strong>" + zero + " zeroed item(s)</strong> call for supply; <strong>" + vendas + " with stock and no sale</strong> (above the curve criterion) call for an in-store check before any new purchase."};
     else if (zero) msg = {
-      pt:"<strong>Leitura do recorte:</strong> só falta instalada — <strong>" + zero + " item(ns) com estoque zero</strong>. A ação é abastecimento: pedido, prazo e ponto de reposição, começando pela curva A.",
-      en:"<strong>Reading this cut:</strong> only installed shortage — <strong>" + zero + " item(s) at zero stock</strong>. The action is supply: order, lead time and reorder point, starting with the A curve."};
+      pt:"<strong>Leitura do recorte:</strong> só item já zerado na gôndola — <strong>" + zero + " item(ns) com estoque zero</strong>. A ação é abastecimento: pedido, prazo e ponto de reposição, começando pela curva A.",
+      en:"<strong>Reading this cut:</strong> only item already out of stock on the shelf — <strong>" + zero + " item(s) at zero stock</strong>. The action is supply: order, lead time and reorder point, starting with the A curve."};
     else if (vendas) msg = {
       pt:"<strong>Leitura do recorte:</strong> tem saldo, mas não vende — <strong>" + vendas + " item(ns)</strong> acima do critério de dias sem venda da própria curva. Comprar mais não resolve: conferir gôndola, depósito, saldo físico e cadastro.",
       en:"<strong>Reading this cut:</strong> stock exists but doesn't sell — <strong>" + vendas + " item(s)</strong> above their own curve's days-without-sale criterion. Buying more won't fix it: check shelf, back room, physical stock and master data."};
