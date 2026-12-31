@@ -5,6 +5,7 @@ on:
     paths:
       - curriculo.html
       - curriculo-en.html
+      - assets/qr-portfolio.svg
       - .github/workflows/curriculo-pdf.yml
 permissions:
   contents: write
@@ -15,8 +16,8 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Gerar PDFs
         run: |
-          google-chrome --headless --disable-gpu --no-sandbox --no-pdf-header-footer --virtual-time-budget=5000 --print-to-pdf=assets/curriculo-eric-rocha.pdf "file://$GITHUB_WORKSPACE/curriculo.html"
-          google-chrome --headless --disable-gpu --no-sandbox --no-pdf-header-footer --virtual-time-budget=5000 --print-to-pdf=assets/curriculo-eric-rocha-en.pdf "file://$GITHUB_WORKSPACE/curriculo-en.html"
+          google-chrome --headless --disable-gpu --no-sandbox --no-pdf-header-footer --virtual-time-budget=5000 --print-to-pdf=assets/curriculo-eric-rocha.pdf "file://$PWD/curriculo.html"
+          google-chrome --headless --disable-gpu --no-sandbox --no-pdf-header-footer --virtual-time-budget=5000 --print-to-pdf=assets/curriculo-eric-rocha-en.pdf "file://$PWD/curriculo-en.html"
           ls -lh assets/curriculo-eric-rocha.pdf assets/curriculo-eric-rocha-en.pdf
       - name: Commitar PDFs
         run: |
@@ -24,4 +25,17 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/curriculo-eric-rocha.pdf assets/curriculo-eric-rocha-en.pdf
           git diff --cached --quiet || git commit -m "Gerar PDFs do currículo PT e EN"
-          git push
+          # Outro workflow (sw/data) pode commitar na main ao mesmo tempo e
+          # rejeitar o push (fetch first). Rebase na main atual e tenta de
+          # novo, em vez de falhar o run e gerar e-mail de falha.
+          for tentativa in 1 2 3 4 5; do
+            if git push origin HEAD:main; then exit 0; fi
+            echo "push rejeitado (tentativa $tentativa); rebase na main atual"
+            if ! git pull --rebase origin main; then
+              git rebase --abort || true
+              echo "conflito com commit concorrente; o run mais novo regenera os PDFs"
+              exit 0
+            fi
+            sleep $((tentativa * 5))
+          done
+          git push origin HEAD:main
