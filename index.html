@@ -370,7 +370,7 @@
   .contact p{color:var(--muted);margin:16px 0 28px;max-width:38em;font-size:1.04rem}
   .contact .row{display:flex;flex-wrap:wrap;gap:12px}
   footer{border-top:1px solid var(--line);padding:24px 0 calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));color:var(--faint);font-size:.88rem}
-  .foot-in{display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between;align-items:center} @media(max-width:640px){.foot-in{flex-direction:column;align-items:flex-start;gap:2px}.foot-in>span{max-width:100%}.foot-in>span:last-child{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px}.foot-in>span:first-child{font-size:clamp(.78rem,3.4vw,.92rem)}.foot-in time{white-space:nowrap}}
+  .foot-in{display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between;align-items:center} @media(max-width:640px){.foot-in{flex-direction:column;align-items:flex-start;gap:2px}.foot-in>span{max-width:100%}.foot-in>span:last-child{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px}.foot-in>span:first-child{font-size:clamp(.78rem,3.4vw,.92rem)}.foot-in time{display:block;white-space:nowrap}}
   .foot-note{margin-top:12px;max-width:62em;line-height:1.65}
   footer a{color:var(--muted);text-decoration:none;padding:12px 0;display:inline-block;min-height:44px}
   footer a:hover{color:var(--yellow)}
@@ -1478,7 +1478,7 @@ section{padding:var(--sp-8) var(--sp-3)}
 
 <footer>
   <div class="wrap foot-in">
-    <span>© <span id="ano">2027</span> Eric Rocha · Olímpia, SP · <time datetime="2027-01-01" data-en="Updated Jan 1, 2027">Atualizado em 1 jan 2027</time></span>
+    <span>© <span id="ano">2027</span> Eric Rocha · Olímpia, SP <time datetime="2027-01-01" data-en="· Updated Jan 1, 2027">· Atualizado em 1 jan 2027</time></span>
     <span><a href="glossario.html" data-en="Glossary">Glossário</a></span>
     <span>
       <a href="?lang=pt" data-lang-link="pt" data-en="Portuguese version">Versão em português</a> ·
