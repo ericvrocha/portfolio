@@ -1,7 +1,7 @@
 /* Portfólio offline (PWA simples) — cache das páginas principais.
    Estratégia: rede primeiro para HTML e PDF (currículo/resumo sempre atuais quando há internet),
    cache como reserva offline; estáticos em cache primeiro. */
-const CACHE = "portfolio-e99296f5b41b";
+const CACHE = "portfolio-6c0f3a2ddca7";
 const CORE = [
   "./",
   "./index.html",
